@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginxapp
+spec:
+  selector:
+    project: app
+    env: dev
+    version: green 
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

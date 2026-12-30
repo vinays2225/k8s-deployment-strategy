@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-green
+  labels:
+    project: app
+    env: dev
+    version: green
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      project: app
+      env: dev
+      version: green 
+  template:
+    metadata:
+      labels:
+        project: app
+        env: dev
+        version: green  
+    spec:
+      containers:
+        - name: nginx
+          image: vnreddy1234/appnginx:1.0.0
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+          ports:
+            - containerPort: 80
