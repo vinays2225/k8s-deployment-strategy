@@ -5,7 +5,7 @@ metadata:
 spec:
   containers:
   - name: nginx
-    image: nginx:1.26
+    image: nginx:alpine
     resources:
       requests:
         cpu: "50m"
